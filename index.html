@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding Celebration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold-primary: #bc9c54;
+            --gold-light: #d4af37;
+            --dark-elegant: #1a1a1a;
+            --cream: #fdfaf6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--cream);
+            color: var(--dark-elegant);
+            overflow-x: hidden;
+        }
+
+        /* FRAME / BINGKAI MEWAH */
+        .luxury-border {
+            border: 2px solid var(--gold-primary);
+            margin: 20px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .luxury-border::before, .luxury-border::after {
+            content: "✧";
+            position: absolute;
+            color: var(--gold-primary);
+            font-size: 24px;
+        }
+        .luxury-border::before { top: -10px; left: -10px; }
+        .luxury-border::after { bottom: -10px; right: -10px; }
+
+        /* OVERLAY BUKA UNDANGAN */
+        #gate {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ffffff, #f3ede3);
+            z-index: 9999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        #gate.open { transform: translateY(-110%); }
+
+        /* HEADER */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center;
+        }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: 5rem; margin: 0; color: var(--gold-light); }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: 2px; }
+
+        section { padding: 100px 20px; max-width: 900px; margin: auto; text-align: center; }
+
+        .mempelai-card h3 { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold-primary); margin: 10px 0; }
+        .doa-teks { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; line-height: 1.8; margin-bottom: 30px; }
+
+        /* COUNTDOWN BOX */
+        .countdown-flex { display: flex; justify-content: center; gap: 15px; margin-top: 30px; }
+        .count-box { 
+            background: white; border: 1px solid var(--gold-primary);
+            padding: 20px; border-radius: 10px; min-width: 80px;
+            box-shadow: 0 10px 30px rgba(188, 156, 84, 0.1);
+        }
+        .count-box span { display: block; font-size: 2rem; font-weight: bold; color: var(--gold-primary); }
+
+        /* MAPS */
+        .map-frame {
+            border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 15px; overflow: hidden; margin-top: 30px;
+        }
+
+        /* INFO PEMESANAN */
+        .order-info {
+            background: var(--dark-elegant); color: white;
+            padding: 40px 20px; margin-top: 50px;
+        }
+        .btn-whatsapp {
+            display: inline-block; background: #25d366; color: white;
+            padding: 12px 30px; border-radius: 30px; text-decoration: none;
+            margin-top: 15px; font-weight: bold;
+        }
+
+        /* MUSIC TOGGLE */
+        #music-btn {
+            position: fixed; bottom: 30px; left: 30px; z-index: 1000;
+            background: var(--gold-primary); color: white;
+            width: 45px; height: 45px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; border: 2px solid white;
+        }
+    </style>
+</head>
+<body onload="document.body.style.overflow='hidden'">
+
+    <div id="gate">
+        <div class="luxury-border" style="text-align: center;">
+            <p style="letter-spacing: 3px;">WEDDING ANNOUNCEMENT</p>
+            <h1 style="color: var(--dark-elegant); font-size: 3.5rem;">Pria & Wanita</h1>
+            <button class="btn-whatsapp" style="background: var(--gold-primary); cursor:pointer;" onclick="start()">Buka Undangan</button>
+        </div>
+    </div>
+
+    <div id="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bgMusic" loop>
+        <source src="https://pixabay.com/id/music/sekelilingnya-love-romantic-hopeful-music-509500/" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <div data-aos="zoom-out" data-aos-duration="2000">
+            <p>THE WEDDING OF</p>
+            <h1>Fariz Ahmad FS & Munawaroh</h1>
+            <p>MINGGU, 12 DESEMBER 2027</p>
+        </div>
+    </header>
+
+    <section data-aos="fade-up">
+        <div class="doa-teks">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang."
+            <br><strong>(Ar-Rum: 21)</strong>
+        </div>
+        <hr style="width: 50px; border-color: var(--gold-primary);">
+        <p style="margin-top: 30px;">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:</p>
+    </section>
+
+    <section class="mempelai-card" data-aos="fade-up">
+        <div data-aos="fade-right">
+            <h3>Fariz Ahmad FS</h3>
+            <p>Putra dari Bp. Yanto & Ibu Eti Sumiati</p>
+        </div>
+        <div style="font-family: 'Great Vibes'; font-size: 3rem; margin: 20px 0;">&</div>
+        <div data-aos="fade-left">
+            <h3>Munawaroh</h3>
+            <p>Putri dari Bp. Surip & Ibu </p>
+        </div>
+    </section>
+
+    <section style="background: #f9f4eb;">
+        <h2 data-aos="fade-down">Menuju Hari Bahagia</h2>
+        <div class="countdown-flex">
+            <div class="count-box"><span id="days">00</span>Hari</div>
+            <div class="count-box"><span id="hours">00</span>Jam</div>
+            <div class="count-box"><span id="mins">00</span>Menit</div>
+            <div class="count-box"><span id="secs">00</span>Detik</div>
+        </div>
+    </section>
+
+    <section data-aos="fade-up">
+        <h2>Lokasi Acara</h2>
+        <p><strong>Kantor KUA Mangunjaya</strong><br>Jl. Gimbal cikeong</p>
+        <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.273612011707!2d106.8041323!3d-6.2276188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f145450410ad%3A0x6968037373f1d4f!2sHotel%20Mulia%20Senayan%2C%20Jakarta!5e0!3m2!1sid!2sid!4v1700000000000" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section data-aos="zoom-in">
+        <h2>Wedding Gift</h2>
+        <p>Kehadiran Anda adalah hadiah terbesar, namun jika ingin memberi lebih:</p>
+        <div style="border: 1px solid var(--gold-primary); padding: 20px; border-radius: 10px; display: inline-block;">
+            <strong>DANA</strong><br>
+            No. Rekening: 085659812446<br>
+            a.n. Fariz Ahmad FS
+        </div>
+    </section>
+
+    <div class="order-info">
+        <p>Ingin buat undangan seperti ini?</p>
+        <strong>Info Pemesanan hubungi nomor ini:</strong><br>
+        <a href="https://wa.me/6285884412848" class="btn-whatsapp">WhatsApp: 0858-8441-2848</a>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">© 2026 Copyright by rise</p>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+        const music = document.getElementById("bgMusic");
+
+        function start() {
+            document.getElementById("gate").classList.add("open");
+            document.body.style.overflow = "auto";
+            music.play();
+        }
+
+        function toggleMusic() {
+            if (music.paused) { music.play(); document.getElementById("music-btn").innerText = "🎵"; }
+            else { music.pause(); document.getElementById("music-btn").innerText = "🔇"; }
+        }
+
+        // Timer
+        const target = new Date("Dec 12, 2026 09:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = target - now;
+            document.getElementById("days").innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("mins").innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("secs").innerText = Math.floor((d % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
